@@ -171,13 +171,13 @@ MIT License — используйте свободно, в том числе в
 
 ## Ссылки
 
-- GitHub repository — github.com/Omut-dev/AIChat
-- Features — что уже есть и что в планах
-- Roadmap — план спринтов
-- SonarCloud — метрики качества
-- Actions — CI
-- Ollama — ollama.com
-- LangChain4j — github.com/langchain4j/langchain4j
+- [GitHub repository](https://github.com/Omut-dev/AIChat)
+- [Features](Features) — что уже есть и что в планах
+- [Roadmap](Roadmap) — план спринтов
+- [SonarCloud](https://sonarcloud.io/project/overview?id=Omut-dev_AIChat) — метрики качества
+- [Actions](https://github.com/Omut-dev/AIChat/actions) — CI
+- [Ollama](https://ollama.com)
+- [LangChain4j](https://github.com/langchain4j/langchain4j)
 
 ---
 
