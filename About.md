@@ -81,25 +81,7 @@ AIChat — настольное приложение для общения с л
 
 ## Скриншоты
 
-### Основное окно
-
-![Main window](https://raw.githubusercontent.com/Omut-dev/AIChat/master/docs/screenshot-main.png)
-
-*Здесь будет скриншот главного окна после первого стабильного релиза.*
-
-### Поиск по истории
-
-![Search in transcript](https://raw.githubusercontent.com/Omut-dev/AIChat/master/docs/screenshot-search.png)
-
-*Подсветка совпадений, навигация, счётчик «N из M».*
-
-### Настройки
-
-![Settings](https://raw.githubusercontent.com/Omut-dev/AIChat/master/docs/screenshot-settings.png)
-
-*Серверы, промпты, temperature, timeout, лимиты.*
-
-**Примечание:** скриншоты добавятся после создания папки `docs/` в репозитории.
+Скриншоты будут добавлены после первого стабильного релиза.
 
 ---
 
@@ -107,7 +89,96 @@ AIChat — настольное приложение для общения с л
 
 **1. Установите Ollama**
 
-- [ollama.com/download](https://ollama.com/download)
-- Windows, macOS, Linux
+Откройте ollama.com/download и установите для вашей ОС.
 
 **2. Скачайте модель**
+
+Запустите в терминале:
+
+    ollama pull qwen2.5:7b
+
+Рекомендуемые модели:
+
+- qwen2.5:7b — баланс качество/размер (~4.7 GB)
+- llama3.1:8b — общая направленность (~4.9 GB)
+- gemma2:2b — для слабых машин (~1.6 GB)
+
+**3. Клонируйте и запустите**
+
+    git clone https://github.com/Omut-dev/AIChat.git
+    cd AIChat
+    mvn clean javafx:run
+
+**Требования:**
+
+- Java 25 или новее
+- Maven 3.9+
+- Ollama запущен локально
+
+---
+
+## Философия проекта
+
+**Приватность — не компромисс.** Большинство LLM-приложений требуют отправки данных в облако. AIChat доказывает, что можно иначе.
+
+**Простота важнее фич.** Проект не пытается конкурировать с ChatGPT по возможностям. Он делает одну вещь — локальный чат — и делает её хорошо.
+
+**Качество через тесты.** 374 теста и 76.5% coverage — не цифры ради цифр. Они дают уверенность, что при рефакторинге ничего не сломается.
+
+**Открытость.** Apache 2.0. Форкайте, используйте, встраивайте.
+
+---
+
+## Roadmap
+
+- **Sprint 4** — done — экспорт и поиск
+- **Sprint 5** — done — tech debt и тесты
+- **Sprint 6** — in progress — рефакторинг, оптимизация, тесты
+
+**Дальше:**
+
+- SQLite для истории чатов
+- RAG — индексация локальных документов
+- Model Manager — загрузка и удаление моделей из UI
+- MCP-серверы — расширения для LLM
+- Аудио — голосовой ввод и озвучка
+
+Полный список — Features. План спринтов — Roadmap.
+
+---
+
+## Состояние проекта
+
+**Стадия:** активная разработка. API нестабилен.
+
+**Метрики (после Sprint 5):**
+
+- Тестов: 374
+- Coverage: 76.5%
+- Duplications: 0.0%
+- Sonar QG: Passed
+- Security rating: A
+
+**Платформы:** Windows, macOS, Linux.
+
+---
+
+## Лицензия
+
+Apache License 2.0 — используйте свободно, в том числе в коммерческих проектах.
+
+---
+
+## Ссылки
+
+- GitHub repository — github.com/Omut-dev/AIChat
+- Features — что уже есть и что в планах
+- Roadmap — план спринтов
+- SonarCloud — метрики качества
+- Actions — CI
+- Ollama — ollama.com
+- LangChain4j — github.com/langchain4j/langchain4j
+
+---
+
+*Последнее обновление: 15 октября 2026 · после Sprint 5*
