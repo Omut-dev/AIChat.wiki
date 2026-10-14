@@ -108,7 +108,6 @@
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F1 | Persist chat history между сессиями | 6-8 ч | 🔴 High |
 | F2 | Presets для system prompt | 2-3 ч | 🟡 Medium |
 | F3 | Streaming cancel через HTTP close langchain4j | 2-4 ч | 🟡 Medium |
 | F4 | Multi-line input в TextArea | 3-4 ч | 🟢 Low |
@@ -116,8 +115,6 @@
 | F6 | Экспорт в clipboard | 1-2 ч | 🟢 Low |
 | F7 | Auto-scroll toggle | 2-3 ч | 🟢 Low |
 | F8 | i18n UI (ResourceBundle ru/en) | 4-6 ч | 🟢 Low |
-| F9 | История чатов (список прошлых сессий) | 6-8 ч | 🟡 Medium |
-| F10 | Автосохранение диалога при закрытии | 2-3 ч | 🟡 Medium |
 | F11 | Advanced search: regex / case / whole word | 4-6 ч | 🟢 Low |
 | F12 | Bookmarks / pinned messages | 3-4 ч | 🟢 Low |
 | F13 | Branching диалога (откат + альтернативная ветка) | 8-12 ч | 🟡 Medium |
