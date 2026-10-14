@@ -165,12 +165,15 @@
 |---|---|---|---|
 | F29 | Function calling / tools | 8-12 ч | 🟡 Medium |
 | F30 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
-| F31 | Vision: передача изображений в multimodal LLM (llava, gemma) | 6-8 ч | 🟡 Medium |
-| F32 | Thinking mode: показ reasoning-трейса (deepseek-r1, qwen3) | 4-6 ч | 🟡 Medium |
-| F33 | Structured output / JSON mode (schema-constrained generation) | 4-6 ч | 🟡 Medium |
-| F34 | Multi-modal prompts: изображение + текст + аудио в одном запросе | 6-8 ч | 🟢 Low |
-| F35 | Tool-use history: показ какой инструмент вызывался | 3-4 ч | 🟢 Low |
-| F36 | Agent mode: автономное выполнение задач в терминале (по типу Jan Agent) | 12-16 ч | 🟢 Low |
+| F31 | MCP: UI для управления серверами (add / remove / enable) | 4-6 ч | 🟡 Medium |
+| F32 | MCP: resources — подключение локальных файлов и папок | 6-8 ч | 🟡 Medium |
+| F33 | MCP: prompts — шаблоны от MCP-серверов | 3-4 ч | 🟢 Low |
+| F34 | Vision: передача изображений в multimodal LLM (llava, gemma) | 6-8 ч | 🟡 Medium |
+| F35 | Thinking mode: показ reasoning-трейса (deepseek-r1, qwen3) | 4-6 ч | 🟡 Medium |
+| F36 | Structured output / JSON mode (schema-constrained generation) | 4-6 ч | 🟡 Medium |
+| F37 | Multi-modal prompts: изображение + текст + аудио в одном запросе | 6-8 ч | 🟢 Low |
+| F38 | Tool-use history: показ какой инструмент вызывался и результат | 3-4 ч | 🟢 Low |
+| F39 | Agent mode: автономное выполнение задач в терминале | 12-16 ч | 🟢 Low |
 
 ### 🏗 Долгосрочное
 
