@@ -1,5 +1,14 @@
-Welcome to the AIChat wiki!
+# AIChat
 
+Fully offline desktop chat for local LLMs. Java 25 + JavaFX 25 + Ollama + LangChain4j.
 
-***
-[Актуализация планов после спринта 4](https://github.com/Omut-dev/AIChat/wiki/%D0%90%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D1%81%D0%BF%D1%80%D0%B8%D0%BD%D1%82%D0%B0-4)
+## Quick links
+- [README](https://github.com/Omut-dev/AIChat) — install, requirements
+- [Roadmap — планы после Sprint 4](Актуализация-планов-после-спринта-4) — features, tests, refactoring
+- [CI / Sonar](https://sonarcloud.io/project/overview?id=Omut-dev_AIChat) — coverage and quality
+
+## Current state (after Sprint 4)
+- 350+ tests, 69.9% coverage
+- Export: Markdown, JSON, HTML, PDF
+- Search in conversation with highlight + navigation
+- Multi-server, multi-prompt, 4 themes
