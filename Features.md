@@ -104,6 +104,8 @@
 
 ### ✨ Фичи
 
+#### 💬 Чат
+
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
 | F1 | Persist chat history между сессиями | 6-8 ч | 🔴 High |
@@ -115,6 +117,52 @@
 | F7 | Auto-scroll toggle | 2-3 ч | 🟢 Low |
 | F8 | i18n UI (ResourceBundle ru/en) | 4-6 ч | 🟢 Low |
 | F9 | История чатов (список прошлых сессий) | 6-8 ч | 🟡 Medium |
+| F10 | Автосохранение диалога при закрытии | 2-3 ч | 🟡 Medium |
+| F11 | Advanced search: regex / case / whole word | 4-6 ч | 🟢 Low |
+| F12 | Bookmarks / pinned messages | 3-4 ч | 🟢 Low |
+| F13 | Branching диалога (откат + альтернативная ветка) | 8-12 ч | 🟡 Medium |
+| F14 | Hotkeys customization | 3-4 ч | 🟢 Low |
+
+#### 🧠 Управление LLM
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F15 | Model Manager: список доступных к загрузке LLM | 4-6 ч | 🔴 High |
+| F16 | Model Manager: pull / delete / show info | 6-8 ч | 🔴 High |
+| F17 | Управление работающими моделями (load / unload / keep_alive) | 4-6 ч | 🟡 Medium |
+| F18 | Prompt library (шаринг промптов) | 4-6 ч | 🟢 Low |
+
+#### 🔀 Multi-chat и Dual-LLM
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F19 | Multi-chat: несколько чатов параллельно | 8-12 ч | 🟡 Medium |
+| F20 | Dual-LLM: сравнение ответов двух моделей бок-о-бок | 10-14 ч | 🟡 Medium |
+
+#### 📚 RAG
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F21 | RAG: индексация локальных документов | 10-14 ч | 🔴 High |
+| F22 | RAG: эмбеддинги + векторный поиск (nomic-embed-text) | 8-12 ч | 🔴 High |
+| F23 | RAG: UI для управления индексом (добавить / удалить / reindex) | 6-8 ч | 🟡 Medium |
+
+#### 🎤 Аудио
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F24 | Audio: Speech-to-Text (Whisper) | 8-12 ч | 🟡 Medium |
+| F25 | Audio: Text-to-Speech (озвучка ответов) | 6-8 ч | 🟢 Low |
+| F26 | Audio: голосовой ввод (push-to-talk) | 4-6 ч | 🟢 Low |
+
+#### 🛠 Расширенные возможности LLM
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F27 | Function calling / tools | 8-12 ч | 🟡 Medium |
+| F28 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
+| F29 | Vision: передача изображений в multimodal LLM | 6-8 ч | 🟡 Medium |
+| F30 | Search по всем чатам (не только текущему) | 4-6 ч | 🟢 Low |
 
 ### 🏗 Долгосрочное
 
