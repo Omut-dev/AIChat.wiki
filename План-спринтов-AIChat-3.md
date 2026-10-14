@@ -131,20 +131,29 @@
 
 ## 📦 Бэклог (вне Sprint 6)
 
-**🔧 Технический долг:**
-- 🔴 1.2 `jdk.jsobject` deprecation warning в `module-info.java`
-- 🟡 1.3 Sonar Quality Gate thresholds tuning
+### 🔧 Технический долг
 
-**✨ Фичи:**
-- 🔴 F1: Persist chat history между сессиями (6-8 ч)
-- 🟡 F2: Presets для system prompt (2-3 ч)
-- 🟡 F3: Streaming cancel через HTTP close langchain4j (2-4 ч)
-- 🟢 F4: Multi-line input в TextArea (3-4 ч)
-- 🟢 F5: Token counting / cost (4-6 ч)
-- 🟢 F6: Экспорт в clipboard (1-2 ч)
-- 🟢 F7: Auto-scroll toggle (2-3 ч)
+| # | Задача | Приоритет |
+|---|---|---|
+| 1.2 | `jdk.jsobject` deprecation warning в `module-info.java` | 🔴 High |
+| 1.3 | Sonar Quality Gate thresholds tuning | 🟡 Medium |
 
-**🏗 Долгосрочное:**
-- Release workflow на тэг
-- README / SECURITY.md
-- TestFX для UI-тестов
+### ✨ Фичи
+
+| # | Задача | Оценка | Приоритет |
+|---|---|---|---|
+| F1 | Persist chat history между сессиями | 6-8 ч | 🔴 High |
+| F2 | Presets для system prompt | 2-3 ч | 🟡 Medium |
+| F3 | Streaming cancel через HTTP close langchain4j | 2-4 ч | 🟡 Medium |
+| F4 | Multi-line input в TextArea | 3-4 ч | 🟢 Low |
+| F5 | Token counting / cost | 4-6 ч | 🟢 Low |
+| F6 | Экспорт в clipboard | 1-2 ч | 🟢 Low |
+| F7 | Auto-scroll toggle | 2-3 ч | 🟢 Low |
+
+### 🏗 Долгосрочное
+
+| Задача | Оценка |
+|---|---|
+| Release workflow на тэг | 3-4 ч |
+| README / SECURITY.md | 2-3 ч |
+| TestFX для UI-тестов | 8-12 ч |
