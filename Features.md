@@ -131,6 +131,10 @@
 | F16 | Model Manager: pull / delete / show info | 6-8 ч | 🔴 High |
 | F17 | Управление работающими моделями (load / unload / keep_alive) | 4-6 ч | 🟡 Medium |
 | F18 | Prompt library (шаринг промптов) | 4-6 ч | 🟢 Low |
+| F18a | Modelfile editor: создание кастомных моделей (FROM + SYSTEM + PARAMETERS) | 6-8 ч | 🟡 Medium |
+| F18b | Modelfile export: сохранить и поделиться кастомной моделью | 2-3 ч | 🟢 Low |
+| F18c | Model aliases: короткие имена для длинных моделей | 2-3 ч | 🟢 Low |
+| F18d | Model presets: сохранённые конфигурации (temperature, context, system) для каждой модели | 3-4 ч | 🟡 Medium |
 
 #### 🔀 Multi-chat и Dual-LLM
 
@@ -159,10 +163,14 @@
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F27 | Function calling / tools | 8-12 ч | 🟡 Medium |
-| F28 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
-| F29 | Vision: передача изображений в multimodal LLM | 6-8 ч | 🟡 Medium |
-| F30 | Search по всем чатам (не только текущему) | 4-6 ч | 🟢 Low |
+| F29 | Function calling / tools | 8-12 ч | 🟡 Medium |
+| F30 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
+| F31 | Vision: передача изображений в multimodal LLM (llava, gemma) | 6-8 ч | 🟡 Medium |
+| F32 | Thinking mode: показ reasoning-трейса (deepseek-r1, qwen3) | 4-6 ч | 🟡 Medium |
+| F33 | Structured output / JSON mode (schema-constrained generation) | 4-6 ч | 🟡 Medium |
+| F34 | Multi-modal prompts: изображение + текст + аудио в одном запросе | 6-8 ч | 🟢 Low |
+| F35 | Tool-use history: показ какой инструмент вызывался | 3-4 ч | 🟢 Low |
+| F36 | Agent mode: автономное выполнение задач в терминале (по типу Jan Agent) | 12-16 ч | 🟢 Low |
 
 ### 🏗 Долгосрочное
 
