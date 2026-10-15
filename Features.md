@@ -108,79 +108,79 @@
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F2 | Presets для system prompt | 2-3 ч | 🟡 Medium |
-| F3 | Streaming cancel через HTTP close langchain4j | 2-4 ч | 🟡 Medium |
-| F4 | Multi-line input в TextArea | 3-4 ч | 🟢 Low |
-| F5 | Token counting / cost | 4-6 ч | 🟢 Low |
-| F6 | Экспорт в clipboard | 1-2 ч | 🟢 Low |
-| F7 | Auto-scroll toggle | 2-3 ч | 🟢 Low |
-| F8 | i18n UI (ResourceBundle ru/en) | 4-6 ч | 🟢 Low |
-| F11 | Advanced search: regex / case / whole word | 4-6 ч | 🟢 Low |
-| F12 | Bookmarks / pinned messages | 3-4 ч | 🟢 Low |
-| F13 | Branching диалога (откат + альтернативная ветка) | 8-12 ч | 🟡 Medium |
-| F14 | Hotkeys customization | 3-4 ч | 🟢 Low |
+| F1 | Presets для system prompt | 2-3 ч | 🟡 Medium |
+| F2 | Streaming cancel через HTTP close langchain4j | 2-4 ч | 🟡 Medium |
+| F3 | Multi-line input в TextArea | 3-4 ч | 🟢 Low |
+| F4 | Token counting / cost | 4-6 ч | 🟢 Low |
+| F5 | Экспорт в clipboard | 1-2 ч | 🟢 Low |
+| F6 | Auto-scroll toggle | 2-3 ч | 🟢 Low |
+| F7 | i18n UI (ResourceBundle ru/en) | 4-6 ч | 🟢 Low |
+| F8 | Advanced search: regex / case / whole word | 4-6 ч | 🟢 Low |
+| F9 | Bookmarks / pinned messages | 3-4 ч | 🟢 Low |
+| F10 | Branching диалога (откат + альтернативная ветка) | 8-12 ч | 🟡 Medium |
+| F11 | Hotkeys customization | 3-4 ч | 🟢 Low |
 
 #### 🧠 Управление LLM
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F15 | Model Manager: список доступных к загрузке LLM | 4-6 ч | 🔴 High |
-| F16 | Model Manager: pull / delete / show info | 6-8 ч | 🔴 High |
-| F17 | Управление работающими моделями (load / unload / keep_alive) | 4-6 ч | 🟡 Medium |
-| F18 | Prompt library (шаринг промптов) | 4-6 ч | 🟢 Low |
-| F18a | Modelfile editor: создание кастомных моделей (FROM + SYSTEM + PARAMETERS) | 6-8 ч | 🟡 Medium |
-| F18b | Modelfile export: сохранить и поделиться кастомной моделью | 2-3 ч | 🟢 Low |
-| F18c | Model aliases: короткие имена для длинных моделей | 2-3 ч | 🟢 Low |
-| F18d | Model presets: сохранённые конфигурации (temperature, context, system) для каждой модели | 3-4 ч | 🟡 Medium |
+| F12 | Model Manager: список доступных к загрузке LLM | 4-6 ч | 🔴 High |
+| F13 | Model Manager: pull / delete / show info | 6-8 ч | 🔴 High |
+| F14 | Управление работающими моделями (load / unload / keep_alive) | 4-6 ч | 🟡 Medium |
+| F15 | Prompt library (шаринг промптов) | 4-6 ч | 🟢 Low |
+| F16 | Modelfile editor: создание кастомных моделей (FROM + SYSTEM + PARAMETERS) | 6-8 ч | 🟡 Medium |
+| F17 | Modelfile export: сохранить и поделиться кастомной моделью | 2-3 ч | 🟢 Low |
+| F18 | Model aliases: короткие имена для длинных моделей | 2-3 ч | 🟢 Low |
+| F19 | Model presets: сохранённые конфигурации (temperature, context, system) для каждой модели | 3-4 ч | 🟡 Medium |
 
 #### 💾 Хранение данных (SQLite)
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F27 | SQLite: инфраструктура + миграции схемы | 4-6 ч | 🔴 High |
-| F28 | SQLite: persist истории чатов | 8-12 ч | 🔴 High |
-| F28a | SQLite: замена UserConfig | 6-8 ч | 🟡 Medium |
-| F28b | SQLite FTS5: поиск по всем чатам | 6-8 ч | 🟡 Medium |
-| F28c | UI: список прошлых чатов + загрузка | 6-8 ч | 🟡 Medium |
+| F20 | SQLite: инфраструктура + миграции схемы | 4-6 ч | 🔴 High |
+| F21 | SQLite: persist истории чатов | 8-12 ч | 🔴 High |
+| F22 | SQLite: замена UserConfig | 6-8 ч | 🟡 Medium |
+| F23 | SQLite FTS5: поиск по всем чатам | 6-8 ч | 🟡 Medium |
+| F24 | UI: список прошлых чатов + загрузка | 6-8 ч | 🟡 Medium |
 
 #### 🔀 Multi-chat и Dual-LLM
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F19 | Multi-chat: несколько чатов параллельно | 8-12 ч | 🟡 Medium |
-| F20 | Dual-LLM: сравнение ответов двух моделей бок-о-бок | 10-14 ч | 🟡 Medium |
+| F25 | Multi-chat: несколько чатов параллельно | 8-12 ч | 🟡 Medium |
+| F26 | Dual-LLM: сравнение ответов двух моделей бок-о-бок | 10-14 ч | 🟡 Medium |
 
 #### 📚 RAG
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F21 | RAG: индексация локальных документов | 10-14 ч | 🔴 High |
-| F22 | RAG: эмбеддинги + векторный поиск (nomic-embed-text) | 8-12 ч | 🔴 High |
-| F23 | RAG: UI для управления индексом (добавить / удалить / reindex) | 6-8 ч | 🟡 Medium |
+| F27 | RAG: индексация локальных документов | 10-14 ч | 🔴 High |
+| F28 | RAG: эмбеддинги + векторный поиск (nomic-embed-text) | 8-12 ч | 🔴 High |
+| F29 | RAG: UI для управления индексом (добавить / удалить / reindex) | 6-8 ч | 🟡 Medium |
 
 #### 🎤 Аудио
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F24 | Audio: Speech-to-Text (Whisper) | 8-12 ч | 🟡 Medium |
-| F25 | Audio: Text-to-Speech (озвучка ответов) | 6-8 ч | 🟢 Low |
-| F26 | Audio: голосовой ввод (push-to-talk) | 4-6 ч | 🟢 Low |
+| F30 | Audio: Speech-to-Text (Whisper) | 8-12 ч | 🟡 Medium |
+| F31 | Audio: Text-to-Speech (озвучка ответов) | 6-8 ч | 🟢 Low |
+| F32 | Audio: голосовой ввод (push-to-talk) | 4-6 ч | 🟢 Low |
 
 #### 🛠 Расширенные возможности LLM
 
 | # | Задача | Оценка | Приоритет |
 |---|---|---|---|
-| F29 | Function calling / tools | 8-12 ч | 🟡 Medium |
-| F30 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
-| F31 | MCP: UI для управления серверами (add / remove / enable) | 4-6 ч | 🟡 Medium |
-| F32 | MCP: resources — подключение локальных файлов и папок | 6-8 ч | 🟡 Medium |
-| F33 | MCP: prompts — шаблоны от MCP-серверов | 3-4 ч | 🟢 Low |
-| F34 | Vision: передача изображений в multimodal LLM (llava, gemma) | 6-8 ч | 🟡 Medium |
-| F35 | Thinking mode: показ reasoning-трейса (deepseek-r1, qwen3) | 4-6 ч | 🟡 Medium |
-| F36 | Structured output / JSON mode (schema-constrained generation) | 4-6 ч | 🟡 Medium |
-| F37 | Multi-modal prompts: изображение + текст + аудио в одном запросе | 6-8 ч | 🟢 Low |
-| F38 | Tool-use history: показ какой инструмент вызывался и результат | 3-4 ч | 🟢 Low |
-| F39 | Agent mode: автономное выполнение задач в терминале | 12-16 ч | 🟢 Low |
+| F33 | Function calling / tools | 8-12 ч | 🟡 Medium |
+| F34 | MCP-серверы (Model Context Protocol) | 10-14 ч | 🟡 Medium |
+| F35 | MCP: UI для управления серверами (add / remove / enable) | 4-6 ч | 🟡 Medium |
+| F36 | MCP: resources — подключение локальных файлов и папок | 6-8 ч | 🟡 Medium |
+| F37 | MCP: prompts — шаблоны от MCP-серверов | 3-4 ч | 🟢 Low |
+| F38 | Vision: передача изображений в multimodal LLM (llava, gemma) | 6-8 ч | 🟡 Medium |
+| F39 | Thinking mode: показ reasoning-трейса (deepseek-r1, qwen3) | 4-6 ч | 🟡 Medium |
+| F40 | Structured output / JSON mode (schema-constrained generation) | 4-6 ч | 🟡 Medium |
+| F41 | Multi-modal prompts: изображение + текст + аудио в одном запросе | 6-8 ч | 🟢 Low |
+| F42 | Tool-use history: показ какой инструмент вызывался и результат | 3-4 ч | 🟢 Low |
+| F43 | Agent mode: автономное выполнение задач в терминале | 12-16 ч | 🟢 Low |
 
 ### 🏗 Долгосрочное
 
