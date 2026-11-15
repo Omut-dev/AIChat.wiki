@@ -2,22 +2,24 @@
 
 **Milestone:** `Sprint 6`  
 **Status:** 🟡 Next  
-**Duration:** ~36–51h  
+**Duration:** ~36–51h (or ~28–40h for variant A: 6.0–6.10 only)  
 **Goal:** Close P0 defects from code review, expand LLM error handling, decompose God-classes, close test gaps.
+
+> **Numbering rule:** each issue title starts with `6.N:` — same `N` as in the Wiki plan (`Sprint 6 — План`).  
+> **PR rule:** `Closes #<real GitHub issue number>`; PR title keeps `6.N: …` for traceability.
 
 ---
 
-## 🔴 High priority
+## 🔴 High priority — 6.0 … 6.4
 
-### 1. Expand `ErrorMessages.humanize` for common LLM failures
-**Labels:** `bug`, `ux`, `error-handling`  
-**Estimate:** 2–3h
+### 6.0 — Expand `ErrorMessages.humanize` for common LLM failures
+**Labels:** `bug`, `ux`, `error-handling` · **Estimate:** 2–3h · **Priority:** 🔴 High
 
-**Description:**
-`ErrorMessages.humanize` currently covers only three cases (connection refused, timeout, model not found). Users still see raw exception messages for common failures such as out-of-memory (RAM or VRAM), context length exceeded, model busy, model load failure, disk full during pull, SSL/DNS errors, and HTTP 5xx responses.
+**Description:**  
+`ErrorMessages.humanize` currently covers only connection refused, timeout, and model-not-found. Everything else falls through to `cause.getMessage()`, so users see raw exceptions for OOM, context overflow, model busy, load failure, disk full, SSL/DNS, and HTTP 5xx.
 
 **Tasks:**
-- Add cases for:
+- Add cases:
   - `out of memory` / `cannot allocate memory` / `mmap failed` → "Not enough RAM to load the model. Try a smaller model (e.g. gemma2:2b) or close other apps."
   - `CUDA out of memory` / `out of VRAM` → "Not enough GPU memory. Try a smaller model or switch to CPU (set OLLAMA_NUM_GPU=0)."
   - `no CUDA GPU` / `no compatible GPU` → "No compatible GPU found. Falling back to CPU (may be slow)."
@@ -30,90 +32,84 @@
   - `SSLException` / `PKIX` → "SSL error connecting to the server. Check the URL and certificates."
   - HTTP 500 / 502 / 503 → "Ollama returned a server error. Check the ollama serve logs."
 - Keep fallback: `cause.getMessage()` or `cause.getClass().getSimpleName()`.
-- Add `log.error("LLM error", ex)` in `ChatSession.submitStreamingRequest` (catch block) for raw stacktrace.
-- Add parameterized tests in `ErrorMessagesTest` for every new case + fallback.
+- Add `log.error("LLM error", ex)` in `ChatSession.submitStreamingRequest` (catch block).
+- Add parameterized tests in `ErrorMessagesTest` for all new cases + fallback.
 
 **Acceptance criteria:**
 - All new cases covered by tests.
-- User-facing message is short, actionable, and contains no stacktrace.
+- User-facing message is short, actionable, no stacktrace.
 - Raw exception is logged via SLF4J.
 
 ---
 
-### 2. Verify `Future.cancel(true)` closes the HTTP connection
-**Labels:** `bug`, `p0`, `streaming`  
-**Estimate:** 2–3h  
-**Related:** F3 (streaming cancel)
+### 6.1 — Verify `Future.cancel(true)` closes the HTTP connection
+**Labels:** `bug`, `p0`, `streaming` · **Estimate:** 2–3h · **Priority:** 🔴 High · **Related:** F3
 
-**Description:**
-`ChatSession.cancelCurrentRequest` calls `Future.cancel(true)`, but it is unknown whether this actually closes the HTTP connection held by LangChain4j. If it does not, each cancel leaks a connection until the timeout.
+**Description:**  
+`ChatSession.cancelCurrentRequest` calls `Future.cancel(true)`, but it is unknown whether this closes the HTTP connection held by LangChain4j. If not, every cancel leaks a connection until timeout.
 
 **Tasks:**
-- Write a test that mocks `StreamingChatModel.chat(...)` with a blocking handler.
-- Call `send()`, wait for the stream to start, then `cancelCurrentRequest()`.
-- Assert that no further `onToken` calls are delivered and that the underlying transport is closed (verify via a spy/mock counter or reflection on LangChain4j internals).
-- Document the result: "HTTP closed" or "HTTP not closed → F3 needed".
+- Test: mock `StreamingChatModel.chat(...)` with a blocking handler.
+- `send()` → wait for stream start → `cancelCurrentRequest()`.
+- Assert no further `onToken` calls and that the transport is closed (spy/mock counter or reflection).
+- Document result: "HTTP closed" or "HTTP not closed → F3 needed".
 
 **Acceptance criteria:**
 - Test passes.
-- Result documented in the issue/PR. If the connection is not closed, F3 must be escalated.
+- Result documented in the issue/PR.
 
 ---
 
-### 3. F3: Close HTTP connection on streaming cancel
-**Labels:** `bug`, `p0`, `streaming`  
-**Estimate:** 4–6h  
-**Depends on:** #2 (verify cancel behavior)
+### 6.2 — F3: close HTTP connection on streaming cancel
+**Labels:** `bug`, `p0`, `streaming` · **Estimate:** 4–6h · **Priority:** 🔴 High · **Depends on:** 6.1
 
-**Description:**
-If `Future.cancel(true)` does not close the HTTP connection, implement a mechanism to close the connection when the user cancels a streaming request.
+**Description:**  
+If 6.1 shows that `Future.cancel(true)` does not close the HTTP connection, implement a mechanism to close it on cancel.
 
 **Tasks:**
-- Prefer LangChain4j's `Closeable` (if available on `StreamingChatModel`).
-- Otherwise, replace LangChain4j streaming with a manual HTTP client for `/api/chat` with `stream: true` and close the `InputStream` on cancel.
-- Ensure `onToken` is no longer delivered after cancel.
+- Prefer LangChain4j `Closeable` if available on `StreamingChatModel`.
+- Otherwise replace LangChain4j streaming with a manual HTTP client for `/api/chat` (`stream: true`), close `InputStream` on cancel.
+- Ensure `onToken` no longer delivered after cancel.
 - Add regression test.
 
 **Acceptance criteria:**
 - HTTP connection closed on cancel (verified by test).
-- `onToken` ignored after cancel.
-- No leak across 10 consecutive cancels (verified via test or manual measurement).
+- No leak across 10 consecutive cancels.
+
+> **Skip this issue** if 6.1 shows HTTP is already closed. Record "not needed, verified by 6.1" in the PR.
 
 ---
 
-### 4. `exportPdf`: wrap `OutputStream` in try-with-resources and validate PDF
-**Labels:** `bug`, `p0`, `export`  
-**Estimate:** 2–3h
+### 6.3 — `exportPdf`: wrap `OutputStream` in try-with-resources + validate PDF
+**Labels:** `bug`, `p0`, `export` · **Estimate:** 2–3h · **Priority:** 🔴 High
 
-**Description:**
-`ChatExporter.exportPdf` opens `Files.newOutputStream(file)` outside try-with-resources. If an exception occurs before `doc.open()`, the stream leaks. Also, there is no test that the produced PDF is valid or contains text.
+**Description:**  
+`ChatExporter.exportPdf` opens `Files.newOutputStream(file)` outside try-with-resources. If an exception occurs before `doc.open()`, the stream leaks. There is also no test that the produced PDF is valid or contains text.
 
 **Tasks:**
-- Wrap `OutputStream` in try-with-resources.
-- Keep `doc.close()` in `finally`.
-- Add `T-PDF` test: open the PDF with OpenPDF reader, extract text, assert it contains user/assistant roles.
-- (Optional) Assert PDF is parseable by an external tool (`pdfbox-app` or `mutool info`) if available in CI.
+- Wrap `OutputStream` in try-with-resources; keep `doc.close()` in `finally`.
+- Add T-PDF test: open PDF with OpenPDF reader, extract text, assert user/assistant roles present.
+- (Optional) assert PDF is parseable by `pdfbox-app` or `mutool info` in CI.
 
 **Acceptance criteria:**
-- No `OutputStream` leak on exception (verified by test).
+- No `OutputStream` leak on exception.
 - PDF opens and contains expected text.
 
 ---
 
-### 5. Regression test for `submitStreamingRequest` race
-**Labels:** `bug`, `p0`, `concurrency`  
-**Estimate:** 1–2h
+### 6.4 — Regression test for `submitStreamingRequest` race
+**Labels:** `bug`, `p0`, `concurrency` · **Estimate:** 1–2h · **Priority:** 🔴 High
 
-**Description:**
-There is a race between `chatWorker.submit(...)` and `currentRequest.set(future)`. If `cancelCurrentRequest` runs in that window, the future is never cancelled. PR #55 may have fixed this; verify and add a regression test.
+**Description:**  
+Race between `chatWorker.submit(...)` and `currentRequest.set(future)`: if `cancelCurrentRequest` runs in that window, the future is never cancelled. PR #55 may have fixed it; verify and add a regression test.
 
 **Tasks:**
-- If PR #55 added a regression test, link it. If not, add one:
+- If PR #55 already added a regression test — link it. If not:
   - Mock `askStreaming` to block.
-  - Call `send()`, wait for `entered` latch.
-  - Call `cancelCurrentRequest()`.
-  - Assert `future.isCancelled() == true` or that `onToken` is not delivered.
-- If race is still present, fix by setting `currentRequest` **before** `submit` (e.g. `FutureTask` + `executor.execute`).
+  - `send()` → wait for `entered` latch.
+  - `cancelCurrentRequest()`.
+  - Assert `future.isCancelled()` or no `onToken` after cancel.
+- If race still present — set `currentRequest` **before** `submit` (e.g. `FutureTask` + `executor.execute`).
 
 **Acceptance criteria:**
 - Regression test passes.
@@ -121,34 +117,31 @@ There is a race between `chatWorker.submit(...)` and `currentRequest.set(future)
 
 ---
 
-## 🟡 Medium priority
+## 🟡 Medium priority — 6.5 … 6.10
 
-### 6. Extract `ServersRegistry` from `AppConfig`
-**Labels:** `refactor`, `srp`  
-**Estimate:** 3–4h
+### 6.5 — Extract `ServersRegistry` from `AppConfig`
+**Labels:** `refactor`, `srp` · **Estimate:** 3–4h · **Priority:** 🟡 Medium
 
-**Description:**
-`AppConfig` (~450 LOC) mixes CRUD for named servers, CRUD for named prompts, settings resolution, and self-heal. Extract server CRUD into `ServersRegistry`.
+**Description:**  
+`AppConfig` (~450 LOC) mixes server CRUD, prompt CRUD, settings resolution, self-heal. Extract server CRUD.
 
 **Tasks:**
 - Create `ServersRegistry` with `serverIds`, `activeServerId`, `serverName`, `serverBaseUrl`, `addServer`, `updateServer`, `removeServer`, `setActiveServer`.
 - `AppConfig` delegates to `ServersRegistry`.
-- Add `ServersRegistryTest` with migration, self-heal, 100-server uniqueness.
+- Add `ServersRegistryTest` (migration, self-heal, 100-server uniqueness).
 
 **Acceptance criteria:**
 - `AppConfig` reduced by ~150 LOC.
-- All `AppConfigTest` cases still pass.
+- `AppConfigTest` still passes.
 - `ServersRegistryTest` covers migration, self-heal, idempotency.
 
 ---
 
-### 7. Extract `PromptsRegistry` from `AppConfig`
-**Labels:** `refactor`, `srp`  
-**Estimate:** 3–4h  
-**Depends on:** #6
+### 6.6 — Extract `PromptsRegistry` from `AppConfig`
+**Labels:** `refactor`, `srp` · **Estimate:** 3–4h · **Priority:** 🟡 Medium · **Depends on:** 6.5
 
-**Description:**
-After #6, extract prompt CRUD into `PromptsRegistry`.
+**Description:**  
+After 6.5, extract prompt CRUD into `PromptsRegistry`.
 
 **Tasks:**
 - Create `PromptsRegistry` with `promptIds`, `activePromptId`, `promptName`, `promptText`, `addPrompt`, `updatePrompt`, `removePrompt`, `setActivePrompt`.
@@ -156,38 +149,35 @@ After #6, extract prompt CRUD into `PromptsRegistry`.
 - Add `PromptsRegistryTest`.
 
 **Acceptance criteria:**
-- `AppConfig` reduced to ~150 LOC.
-- All `AppConfigTest` cases still pass.
+- `AppConfig` ~150 LOC.
+- `AppConfigTest` still passes.
 - `PromptsRegistryTest` covers migration, self-heal, idempotency.
 
 ---
 
-### 8. Extract `ChatSearchController` from `ChatView`
-**Labels:** `refactor`, `srp`  
-**Estimate:** 3–4h
+### 6.7 — Extract `ChatSearchController` from `ChatView`
+**Labels:** `refactor`, `srp` · **Estimate:** 3–4h · **Priority:** 🟡 Medium
 
-**Description:**
-`ChatView` (~500 LOC) mixes search state, export, hotkeys, theme, status, JS bridge. Extract search into `ChatSearchController`.
+**Description:**  
+`ChatView` (~500 LOC) mixes search state, export, hotkeys, theme, status, JS bridge. Extract search.
 
 **Tasks:**
 - Create `ChatSearchController` with `searchTotalMatches`, `searchCurrentIndex`, `onSearchQueryChanged`, `onSearchNext`, `onSearchPrev`, `updateSearchControls`, `reapplySearchIfActive`.
 - `ChatView` delegates to it.
-- Add `ChatSearchControllerTest` with mock `ChatScripts`.
+- Add `ChatSearchControllerTest` (mock `ChatScripts`).
 
 **Acceptance criteria:**
 - `ChatView` reduced by ~60 LOC.
 - Search behavior unchanged.
-- `ChatSearchControllerTest` passes.
+- Tests pass.
 
 ---
 
-### 9. Extract `ChatExportController` from `ChatView`
-**Labels:** `refactor`, `srp`  
-**Estimate:** 2–3h  
-**Depends on:** #8
+### 6.8 — Extract `ChatExportController` from `ChatView`
+**Labels:** `refactor`, `srp` · **Estimate:** 2–3h · **Priority:** 🟡 Medium · **Depends on:** 6.7
 
-**Description:**
-After #8, extract export into `ChatExportController`.
+**Description:**  
+After 6.7, extract export into `ChatExportController`.
 
 **Tasks:**
 - Create `ChatExportController` with `onSave`, `export`, `defaultFileName`.
@@ -195,234 +185,200 @@ After #8, extract export into `ChatExportController`.
 - Add `ChatExportControllerTest`.
 
 **Acceptance criteria:**
-- `ChatView` reduced to ~300 LOC.
+- `ChatView` ~300 LOC.
 - Export behavior unchanged.
 - Tests pass.
 
 ---
 
-### 10. HTML cache in `TranscriptJson` by `messageId`
-**Labels:** `performance`  
-**Estimate:** 3–4h
+### 6.9 — HTML cache in `TranscriptJson` by `messageId`
+**Labels:** `performance` · **Estimate:** 3–4h · **Priority:** 🟡 Medium
 
-**Description:**
-`TranscriptJson.toJson` re-renders Markdown → HTML on every transcript update. Cache the rendered HTML per `messageId`.
+**Description:**  
+`TranscriptJson.toJson` re-renders Markdown → HTML on every transcript update. Cache per `messageId`.
 
 **Tasks:**
 - Add `Map<String, String> htmlCache` to `TranscriptJson`.
-- Invalidate when a message is edited/deleted.
-- Add a test that verifies the cache is used (e.g. via a counting `MarkdownRenderer`).
+- Invalidate on edit/delete.
+- Test with a counting `MarkdownRenderer` that verifies cache hits.
 
 **Acceptance criteria:**
 - Repeated `renderTranscript` with unchanged history does not re-render HTML.
-- Cache invalidates correctly on edit / delete.
+- Cache invalidates correctly on edit/delete.
 
 ---
 
-### 11. `UserConfig.save`: atomic move + debounce
-**Labels:** `performance`, `reliability`  
-**Estimate:** 3–4h
+### 6.10 — `UserConfig.save`: atomic move + debounce
+**Labels:** `performance`, `reliability` · **Estimate:** 3–4h · **Priority:** 🟡 Medium
 
-**Description:**
-`UserConfig.save()` is called on every field change — `addServer` triggers 5 writes. Add atomic move and debounce.
+**Description:**  
+`UserConfig.save()` runs on every field change — `addServer` triggers 5 writes. Add atomic move and debounce.
 
 **Tasks:**
-- Wrap `Files.move(tmp, file, REPLACE_EXISTING, ATOMIC_MOVE)` in try/catch with fallback to `REPLACE_EXISTING` only.
-- Debounce `save()` 500ms via a `ScheduledExecutorService`.
-- Flush on `shutdown` / `Application.stop`.
-- Add a test that measures write count over a burst of changes.
+- Wrap `Files.move(tmp, file, REPLACE_EXISTING, ATOMIC_MOVE)` in try/catch, fallback to `REPLACE_EXISTING`.
+- Debounce `save()` 500ms via `ScheduledExecutorService`.
+- Flush on shutdown / `Application.stop`.
+- Test: burst of changes → at most 1 write after debounce.
 
 **Acceptance criteria:**
-- `addServer` produces at most 1 write after debounce.
+- `addServer` → at most 1 write after debounce.
 - Atomic move used when supported.
 - No data loss on shutdown.
 
 ---
 
-## 🟢 Low priority
+## 🟢 Low priority — 6.11 … 6.21
 
-### 12. Dirty-flag snapshot in `HistoryEditor`
-**Labels:** `performance`  
-**Estimate:** 1–2h
+### 6.11 — Dirty-flag snapshot in `HistoryEditor`
+**Labels:** `performance` · **Estimate:** 1–2h · **Priority:** 🟢 Low
 
-**Description:**
-`HistoryEditor.snapshot()` always copies the list. Add a dirty flag so repeated `snapshot()` calls without mutation return a cached copy.
+**Description:** `HistoryEditor.snapshot()` always copies the list. Add a dirty flag and return a cached copy when nothing changed.
 
-**Tasks:**
-- Add `volatile boolean dirty`.
-- Set `dirty = true` on append / prepend / set / removeFirst / cutFrom / cutAfter / clear.
-- Cache `List.copyOf(history)` and return it if `!dirty`.
+**Tasks:** add `volatile boolean dirty`; set on append/prepend/set/removeFirst/cutFrom/cutAfter/clear; cache `List.copyOf(history)`.
 
-**Acceptance criteria:**
-- Repeated `snapshot()` calls without mutation return the same instance.
-- Mutation invalidates cache.
+**Acceptance criteria:** repeated `snapshot()` without mutation returns the same instance; mutation invalidates cache.
 
 ---
 
-### 13. Lambda cache in `ChatDispatcher`
-**Labels:** `performance`  
-**Estimate:** 1h
+### 6.12 — Lambda cache in `ChatDispatcher`
+**Labels:** `performance` · **Estimate:** 1h · **Priority:** 🟢 Low
 
-**Description:**
-`ChatDispatcher.dispatch` creates a new `Consumer<ChatListener>` lambda on every call. Cache per event.
+**Description:** `ChatDispatcher.dispatch` allocates a new `Consumer<ChatListener>` lambda on every call. Cache per event.
 
-**Tasks:**
-- Convert each `notifyXxx` to a reusable `Consumer` instance.
-- Benchmark or at least document the gain.
+**Tasks:** convert each `notifyXxx` to a reusable `Consumer` instance.
 
-**Acceptance criteria:**
-- No lambda allocation in hot path.
-- All dispatcher tests pass.
+**Acceptance criteria:** no lambda allocation in hot path; dispatcher tests still pass.
 
 ---
 
-### 14. `OllamaPingTest` via `StubHttpServer`
-**Labels:** `test`  
-**Estimate:** 2–3h
+### 6.13 — `OllamaPingTest` via `StubHttpServer`
+**Labels:** `test` · **Estimate:** 2–3h · **Priority:** 🟢 Low
 
-**Description:**
-`OllamaPing` has 0% coverage. Add tests using `OllamaLlmServiceTest.StubHttpServer` (not `jdk.httpserver`).
+**Description:** `OllamaPing` has 0% coverage. Add tests reusing `OllamaLlmServiceTest.StubHttpServer` (not `jdk.httpserver` — removed in #34).
 
-**Tasks:**
-- Reuse `StubHttpServer` from `OllamaLlmServiceTest`.
-- Test: 200 with models → "Connected (N models)".
-- Test: 200 without models → "Connected".
-- Test: 500 / 404 / connection refused → `null`.
-- Test: invalid host → `null`.
+**Tasks:** test 200 with models → "Connected (N models)"; 200 without models → "Connected"; 500 / 404 / refused → `null`; invalid host → `null`.
 
-**Acceptance criteria:**
-- `OllamaPingTest` covers all branches.
+**Acceptance criteria:** all branches covered.
 
 ---
 
-### 15. `AppDefaultsTest`
-**Labels:** `test`  
-**Estimate:** 2–3h
+### 6.14 — `AppDefaultsTest`
+**Labels:** `test` · **Estimate:** 2–3h · **Priority:** 🟢 Low
 
-**Description:**
-`AppDefaults` has 0% coverage. Add tests for bundled properties, fallback to hardcoded constants, and invalid values.
+**Description:** `AppDefaults` has 0% coverage.
 
-**Tasks:**
-- Test: `application.properties` present → reads correctly.
-- Test: resource missing → falls back to hardcoded defaults.
-- Test: invalid double / int → logs warning, returns default.
+**Tasks:** test bundled `application.properties` present → reads correctly; resource missing → hardcoded fallback; invalid double/int → warning + default.
 
-**Acceptance criteria:**
-- `AppDefaultsTest` covers all branches.
+**Acceptance criteria:** all branches covered.
 
 ---
 
-### 16. `UserConfigTest` — `splitCsv`, corrupted file, concurrent save
-**Labels:** `test`  
-**Estimate:** 2–3h
+### 6.15 — `UserConfigTest` — `splitCsv`, corrupted file, concurrent save
+**Labels:** `test` · **Estimate:** 2–3h · **Priority:** 🟢 Low
 
-**Description:**
-`UserConfig` is only indirectly tested via `AppConfigTest`. Add direct tests.
+**Description:** `UserConfig` is only indirectly tested via `AppConfigTest`.
 
-**Tasks:**
-- `splitCsv`: null, empty, trailing comma, leading comma, duplicate.
-- Corrupted file: load with garbage → starts empty, logs warning.
-- Concurrent save: two threads → no corruption.
+**Tasks:** `splitCsv` (null, empty, trailing/leading comma, duplicate); corrupted file → empty + warning; concurrent save → no corruption.
 
-**Acceptance criteria:**
-- `UserConfigTest` covers all branches.
+**Acceptance criteria:** all branches covered.
 
 ---
 
-### 17. `ChatScriptsTest` via mock `WebEngine`
-**Labels:** `test`  
-**Estimate:** 2–3h
+### 6.16 — `ChatScriptsTest` via mock `WebEngine`
+**Labels:** `test` · **Estimate:** 2–3h · **Priority:** 🟢 Low
 
-**Description:**
-`ChatScripts` has 0% coverage. Add tests with mock `WebEngine`.
+**Description:** `ChatScripts` has 0% coverage.
 
-**Tasks:**
-- Test: `beginStreaming`, `updateStreamingMessage`, `renderTranscript`, `setBusy`, `scrollIfAtBottom`, `scrollToBottom` call the correct JS names.
-- Test: `highlightMatches` returns match count; returns 0 on error.
-- Test: `scrollToMatch` returns `true` / `false`.
-- Test: `executeScript` exception → swallowed, logged.
+**Tasks:** verify `beginStreaming`, `updateStreamingMessage`, `renderTranscript`, `setBusy`, `scrollIfAtBottom`, `scrollToBottom` use the correct JS names; `highlightMatches` return value; `scrollToMatch` return value; `executeScript` exception swallowed.
 
-**Acceptance criteria:**
-- All methods covered.
-- JS names verified.
+**Acceptance criteria:** all methods covered; JS names verified.
 
 ---
 
-### 18. `AssetLoaderTest`
-**Labels:** `test`  
-**Estimate:** 1–2h
+### 6.17 — `AssetLoaderTest`
+**Labels:** `test` · **Estimate:** 1–2h · **Priority:** 🟢 Low
 
-**Description:**
-`AssetLoader` has 0% coverage. Add tests.
+**Description:** `AssetLoader` has 0% coverage.
 
-**Tasks:**
-- Test: `wrapInHtml` concatenates CSS + JS + body + body class.
-- Test: `template` cache returns the same instance on second call.
-- Test: `asset` cache returns the same instance.
+**Tasks:** `wrapInHtml` concatenates CSS + JS + body + body class; `template` cache returns the same instance; `asset` cache returns the same instance.
 
-**Acceptance criteria:**
-- All methods covered.
+**Acceptance criteria:** all methods covered.
 
 ---
 
-### 19. `ChatExporter` edge cases
-**Labels:** `test`  
-**Estimate:** 1h
+### 6.18 — `ChatExporter` edge cases
+**Labels:** `test` · **Estimate:** 1h · **Priority:** 🟢 Low
 
-**Description:**
-`ChatExporter.escapeHtml` and `ChatExporter.roleHeader` are private and not directly covered.
+**Description:** `escapeHtml` and `roleHeader` are private and not directly covered.
 
-**Tasks:**
-- Test: `escapeHtml` handles `&`, `<`, `>`, `"`, `'`.
-- Test: `roleHeader` for USER, ASSISTANT (with/without model), SYSTEM.
+**Tasks:** `escapeHtml` handles `&`, `<`, `>`, `"`, `'`; `roleHeader` for USER, ASSISTANT (with/without model), SYSTEM.
 
-**Acceptance criteria:**
-- All branches of `escapeHtml` and `roleHeader` covered.
+**Acceptance criteria:** all branches covered.
 
 ---
 
-### 20. `pom.xml`: explicit `jackson-databind` in `<dependencies>`
-**Labels:** `build`, `hygiene`  
-**Estimate:** 0.5h
+### 6.19 — `pom.xml`: explicit `jackson-databind` in `<dependencies>`
+**Labels:** `build`, `hygiene` · **Estimate:** 0.5h · **Priority:** 🟢 Low
 
-**Description:**
-`jackson-databind` is only in `<dependencyManagement>`. Add it explicitly to `<dependencies>` to avoid version drift.
+**Description:** `jackson-databind` is only in `<dependencyManagement>`.
 
-**Tasks:**
-- Add `<dependency>` for `jackson-databind` with version `${jackson.version}`.
-- `mvn dependency:tree` should show no version drift.
+**Tasks:** add explicit `<dependency>` with `${jackson.version}`; verify no version drift with `mvn dependency:tree`.
 
-**Acceptance criteria:**
-- Version is pinned.
+**Acceptance criteria:** version pinned; no drift.
 
 ---
 
-### 21. `chat.html`: set `lang="en"`
-**Labels:** `hygiene`, `i18n`  
-**Estimate:** 0.5h
+### 6.20 — `chat.html`: set `lang="en"`
+**Labels:** `hygiene`, `i18n` · **Estimate:** 0.5h · **Priority:** 🟢 Low
 
-**Description:**
-`chat.html` declares `<html lang="ru">`, but UI strings are in English. Change to `lang="en"` (or add i18n later).
+**Description:** `chat.html` declares `lang="ru"`, but UI strings are English.
 
-**Tasks:**
-- Replace `lang="ru"` with `lang="en"`.
+**Tasks:** replace `lang="ru"` with `lang="en"`.
 
-**Acceptance criteria:**
-- `chat.html` has `lang="en"`.
+**Acceptance criteria:** `chat.html` has `lang="en"`.
 
 ---
 
-### 22. `README.md`: fix markdown in "Downloading models"
-**Labels:** `docs`, `hygiene`  
-**Estimate:** 0.5h
+### 6.21 — `README.md`: fix markdown in "Downloading models"
+**Labels:** `docs`, `hygiene` · **Estimate:** 0.5h · **Priority:** 🟢 Low
 
-**Description:**
-The "Downloading models" section has broken markdown — heading and code fence are not aligned.
+**Description:** Heading levels and code fences are misaligned.
 
-**Tasks:**
-- Fix heading levels.
-- Fix code fences.
-- Run `markdownlint` (or `npx markdownlint-cli README.md`).
+**Tasks:** fix heading levels; fix code fences; run `markdownlint` (or `npx markdownlint-cli README.md`).
 
-**Acceptance criteria:**
-- `markdownlint` passes (or no warnings in that section).
+**Acceptance criteria:** markdownlint passes; section renders correctly.
+
+---
+
+## 📊 Quick reference
+
+| Plan # | GitHub issue title prefix | Priority | Estimate |
+|---|---|---|---|
+| 6.0 | `6.0: Expand ErrorMessages.humanize` | 🔴 High | 2–3h |
+| 6.1 | `6.1: Verify Future.cancel(true) closes HTTP` | 🔴 High | 2–3h |
+| 6.2 | `6.2: F3 — close HTTP on streaming cancel` | 🔴 High | 4–6h |
+| 6.3 | `6.3: exportPdf try-with-resources + T-PDF` | 🔴 High | 2–3h |
+| 6.4 | `6.4: Regression test submitStreamingRequest race` | 🔴 High | 1–2h |
+| 6.5 | `6.5: Extract ServersRegistry` | 🟡 Medium | 3–4h |
+| 6.6 | `6.6: Extract PromptsRegistry` | 🟡 Medium | 3–4h |
+| 6.7 | `6.7: Extract ChatSearchController` | 🟡 Medium | 3–4h |
+| 6.8 | `6.8: Extract ChatExportController` | 🟡 Medium | 2–3h |
+| 6.9 | `6.9: HTML cache in TranscriptJson` | 🟡 Medium | 3–4h |
+| 6.10 | `6.10: UserConfig.save atomic move + debounce` | 🟡 Medium | 3–4h |
+| 6.11 | `6.11: Dirty-flag snapshot in HistoryEditor` | 🟢 Low | 1–2h |
+| 6.12 | `6.12: Lambda cache in ChatDispatcher` | 🟢 Low | 1h |
+| 6.13 | `6.13: OllamaPingTest via StubHttpServer` | 🟢 Low | 2–3h |
+| 6.14 | `6.14: AppDefaultsTest` | 🟢 Low | 2–3h |
+| 6.15 | `6.15: UserConfigTest splitCsv + corrupted + concurrent` | 🟢 Low | 2–3h |
+| 6.16 | `6.16: ChatScriptsTest via mock WebEngine` | 🟢 Low | 2–3h |
+| 6.17 | `6.17: AssetLoaderTest` | 🟢 Low | 1–2h |
+| 6.18 | `6.18: ChatExporter edge cases` | 🟢 Low | 1h |
+| 6.19 | `6.19: pom.xml explicit jackson-databind` | 🟢 Low | 0.5h |
+| 6.20 | `6.20: chat.html lang="en"` | 🟢 Low | 0.5h |
+| 6.21 | `6.21: README.md fix markdown` | 🟢 Low | 0.5h |
+
+**Totals:**
+- 🔴 High (6.0–6.4): 11–17h
+- 🟡 Medium (6.5–6.10): 17–23h
+- 🟢 Low (6.11–6.21): 15–20h
+- **Full:** ~43–60h · **Variant A (6.0–6.10):** ~28–40h
