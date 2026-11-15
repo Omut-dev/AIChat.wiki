@@ -5,7 +5,7 @@
 
 ---
 
-## Milestone 6 — Refactoring, P0 fixes, Error handling
+## Sprint 6 — Refactoring, P0 fixes, Error handling
 
 **Status:** 🟡 Next  
 **Duration:** ~36–51h  
@@ -24,7 +24,7 @@
 
 ---
 
-## Milestone 7 — God-classes & fragile spots
+## Sprint 7 — God-classes & fragile spots
 
 **Status:** ⚪ Planned  
 **Duration:** ~30–45h  
@@ -44,7 +44,7 @@
 
 ---
 
-## Milestone 8 — Model Manager & SQLite infrastructure
+## Sprint 8 — Model Manager & SQLite infrastructure
 
 **Status:** ⚪ Planned  
 **Duration:** ~18–26h  
@@ -60,7 +60,7 @@
 
 ---
 
-## Milestone 9 — Chat persistence & SQLite config
+## Sprint 9 — Chat persistence & SQLite config
 
 **Status:** ⚪ Planned  
 **Duration:** ~30–44h  
@@ -78,7 +78,7 @@
 
 ---
 
-## Milestone 10 — Multi-chat, Dual-LLM & polish
+## Sprint 10 — Multi-chat, Dual-LLM & polish
 
 **Status:** ⚪ Planned  
 **Duration:** ~38–54h (split into 10a + 10b)  
@@ -102,7 +102,7 @@
 
 ---
 
-## Milestone 11 — Audio (STT, TTS, push-to-talk)
+## Sprint 11 — Audio (STT, TTS, push-to-talk)
 
 **Status:** ⚪ Planned  
 **Duration:** ~22–32h  
@@ -118,7 +118,7 @@
 
 ---
 
-## Milestone 12 — Function calling, MCP, Vision & Thinking
+## Sprint 12 — Function calling, MCP, Vision & Thinking
 
 **Status:** ⚪ Planned  
 **Duration:** ~38–54h (split into 12a + 12b)  
@@ -138,7 +138,7 @@
 
 ---
 
-## Milestone 13 — Agent mode & tool-use history
+## Sprint 13 — Agent mode & tool-use history
 
 **Status:** ⚪ Planned  
 **Duration:** ~22–32h  
@@ -154,7 +154,7 @@
 
 ---
 
-## Milestone 14 — Multi-modal, Agent sandbox & v1.0.0-beta
+## Sprint 14 — Multi-modal, Agent sandbox & v1.0.0-beta
 
 **Status:** ⚪ Planned  
 **Duration:** ~34–52h (split into 14a + 14b)  
@@ -174,7 +174,7 @@
 
 ---
 
-## Milestone 15 — Release hardening & v1.0.0-stable
+## Sprint 15 — Release hardening & v1.0.0-stable
 
 **Status:** ⚪ Planned  
 **Duration:** ~33–54h (split into 15a + 15b)  
